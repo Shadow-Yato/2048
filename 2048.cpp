@@ -1,16 +1,18 @@
-﻿#include <iostream>
-#include <Windows.h>
+#include <conio.h>
+#include <cstdlib>
+#include <iomanip>
+#include <iostream>
+#include <limits>
 #include <random>
-#include <thread>
-#include <chrono>
-#include <algorithm>
 #include <string>
 #include <vector>
-
-using namespace std;
-
-short screenWidth = 80;
-short screenHeight = 30;
-int fieldWidth;
-int fieldHeight;
-int* field = nullptr;
+ 
+using Board = std::vector<std::vector<int>>;
+ 
+enum Direction { UP, DOWN, LEFT, RIGHT };
+ 
+struct State {
+    Board board;
+    long long score;
+    std::mt19937 generator;
+};
