@@ -76,3 +76,30 @@ bool makeMove(Board& board, Direction direction, long long& score) {
     }
     return changed;
 }
+void addTile(Board& board, std::mt19937& generator) {
+    std::vector<int*> empty;
+    for (auto& row : board) {
+        for (int& value : row) {
+            if (value == 0) {
+                empty.push_back(&value);
+            }
+        }
+    }
+    if (empty.empty()) {
+        return;
+    }
+    std::uniform_int_distribution<std::size_t> pick(0, empty.size() - 1);
+    *empty[pick(generator)] = 2;
+}
+ 
+bool hasTile(const Board& board, int target) {
+    for (const auto& row : board) {
+        for (int value : row) {
+            if (value >= target) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+ 
