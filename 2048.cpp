@@ -135,3 +135,81 @@ void draw(const State& state, int target) {
     std::cout << '+' << border << "+\n";
     std::cout << "Arrows - move, Z - undo, Esc - quit\n";
 } 
+bool isValidSize(int height, int width) {
+    return height >= 1 && height <= 20 && width >= 1 && width <= 20
+        && height * width >= 2;
+}
+ 
+bool isPowerOfTwo(int value) {
+    return value >= 2 && (value & (value - 1)) == 0;
+}
+ 
+void resetInput() {
+    if (std::cin.eof()) {
+        std::exit(1);
+    }
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+ 
+int main() {
+    int height = 0;
+    int width = 0;
+    std::cout << "Enter field height and width (1-20): ";
+    while (!(std::cin >> height >> width) || !isValidSize(height, width)) {
+        resetInput();
+        std::cout << "Invalid field size! Try again: ";
+    }
+ 
+    int target = 0;
+    std::cout << "Enter target (power of two, e.g. 2048): ";
+    while (!(std::cin >> target) || !isPowerOfTwo(target)) {
+        resetInput();
+        std::cout << "Invalid target! Try again: ";
+    }
+ 
+    State state = {Board(height, std::vector<int>(width, 0)), 0,
+                   std::mt19937(std::random_device{}())};
+    addTile(state.board, state.generator);
+    addTile(state.board, state.generator);
+ 
+    State previous = state;
+    bool canUndo = false;
+    bool quit = false;
+    draw(state, target);
+ 
+    while (!quit && !hasTile(state.board, target) && hasMoves(state.board)) {
+        int key = _getch();
+ 
+        if (key == 27) {
+            quit = true;
+        } else if (key == 'z' || key == 'Z') {
+            if (canUndo) {
+                state = previous;
+                canUndo = false;
+                draw(state, target);
+            }
+        } else if (key == 0 || key == 224) {
+            int arrow = _getch();
+            Direction direction;
+            if (arrow == 72) {
+                direction = UP;
+            } else if (arrow == 80) {
+                direction = DOWN;
+            } else if (arrow == 75) {
+                direction = LEFT;
+            } else if (arrow == 77) {
+                direction = RIGHT;
+            } else {
+                continue;
+            }
+ 
+            State before = state;
+            if (makeMove(state.board, direction, state.score)) {
+                previous = before;
+                canUndo = true;
+                addTile(state.board, state.generator);
+                draw(state, target);
+            }
+        }
+    }
