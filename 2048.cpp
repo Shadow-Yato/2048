@@ -102,4 +102,36 @@ bool hasTile(const Board& board, int target) {
     }
     return false;
 }
+bool hasMoves(const Board& board) {
+    const Direction all[] = {UP, DOWN, LEFT, RIGHT};
+    for (Direction direction : all) {
+        Board copy = board;
+        long long unused = 0;
+        if (makeMove(copy, direction, unused)) {
+            return true;
+        }
+    }
+    return false;
+}
  
+void draw(const State& state, int target) {
+    std::system("cls");
+    int cellWidth = static_cast<int>(std::to_string(target).size()) + 2;
+    if (cellWidth < 6) {
+        cellWidth = 6;
+    }
+    std::string border(state.board[0].size() * cellWidth, '-');
+ 
+    std::cout << "SCORE: " << state.score << "   TARGET: " << target << '\n';
+    std::cout << '+' << border << "+\n";
+    for (const auto& row : state.board) {
+        std::cout << '|';
+        for (int value : row) {
+            std::string text = value == 0 ? "." : std::to_string(value);
+            std::cout << std::setw(cellWidth) << text;
+        }
+        std::cout << "|\n";
+    }
+    std::cout << '+' << border << "+\n";
+    std::cout << "Arrows - move, Z - undo, Esc - quit\n";
+} 
