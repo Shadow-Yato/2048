@@ -213,3 +213,12 @@ int main() {
             }
         }
     }
+if (hasTile(state.board, target)) {
+        std::cout << "You win! ";
+    } else if (!quit) {
+        std::cout << "Game over! ";
+    }
+    std::cout << "Score: " << state.score << '\n';
+    std::system("pause");
+    return 0;
+}
