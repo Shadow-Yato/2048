@@ -38,3 +38,41 @@ bool slideLine(std::vector<int>& line, long long& score) {
     line = result;
     return changed;
 }
+// Возвращает клетку с номером position в линии index, считая от края сдвига
+int& cellAt(Board& board, Direction direction, int index, int position) {
+    int height = static_cast<int>(board.size());
+    int width = static_cast<int>(board[0].size());
+    if (direction == LEFT) {
+        return board[index][position];
+    }
+    if (direction == RIGHT) {
+        return board[index][width - 1 - position];
+    }
+    if (direction == UP) {
+        return board[position][index];
+    }
+    return board[height - 1 - position][index];
+}
+ 
+bool makeMove(Board& board, Direction direction, long long& score) {
+    bool horizontal = direction == LEFT || direction == RIGHT;
+    int height = static_cast<int>(board.size());
+    int width = static_cast<int>(board[0].size());
+    int lines = horizontal ? height : width;
+    int length = horizontal ? width : height;
+    bool changed = false;
+ 
+    for (int i = 0; i < lines; ++i) {
+        std::vector<int> line(length);
+        for (int j = 0; j < length; ++j) {
+            line[j] = cellAt(board, direction, i, j);
+        }
+        if (slideLine(line, score)) {
+            changed = true;
+        }
+        for (int j = 0; j < length; ++j) {
+            cellAt(board, direction, i, j) = line[j];
+        }
+    }
+    return changed;
+}
