@@ -30,8 +30,7 @@ bool slideLine(std::vector<int>& line, long long& score) {
       result.back() *= 2;
       score += result.back();
       canMerge = false;
-    }
-    else {
+    } else {
       result.push_back(value);
       canMerge = true;
     }
@@ -65,16 +64,16 @@ bool makeMove(Board& board, Direction direction, long long& score) {
   int length = horizontal ? width : height;
   bool changed = false;
 
-  for (int i = 0; i < lines; ++i) {
+  for (int  lineIndex = 0; lineIndex < lines; ++lineIndex) {
     std::vector<int> line(length);
-    for (int j = 0; j < length; ++j) {
-      line[j] = cellAt(board, direction, i, j);
+    for (int  position = 0; position < length; ++position) {
+      line[position] = cellAt(board, direction, lineIndex, position);
     }
     if (slideLine(line, score)) {
       changed = true;
     }
-    for (int j = 0; j < length; ++j) {
-      cellAt(board, direction, i, j) = line[j];
+    for (int  position = 0; position < length; ++position) {
+      cellAt(board, direction, lineIndex, position) = line[position];
     }
   }
   return changed;
